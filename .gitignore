@@ -1,0 +1,48 @@
+# ============================================
+# .gitignore para proyecto C# WinForms (.NET Framework)
+# ============================================
+
+## Ignorar salida de compilación
+[Bb]in/
+[Oo]bj/
+
+## Ignorar archivos de Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.cache
+*.vsidx
+
+## Ignorar archivos temporales de Visual Studio
+*.~*
+*.[Tt]mp
+*.[Ll]og
+*.[Bb]ak
+
+## Ignorar archivos de NuGet (por si agregás paquetes más adelante)
+packages/
+*.nupkg
+*.snupkg
+
+## Ignorar ReSharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## Ignorar archivos generados por debug
+*.pdb
+*.exe
+*.exe.config
+
+## Ignorar archivos del sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+## Ignorar archivo temporal de estructura
+estructura.txt
