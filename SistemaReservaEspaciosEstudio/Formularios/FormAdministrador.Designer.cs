@@ -57,9 +57,10 @@
             this.lblBienvenidoAdmin.BackColor = System.Drawing.SystemColors.MenuHighlight;
             this.lblBienvenidoAdmin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblBienvenidoAdmin.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblBienvenidoAdmin.Location = new System.Drawing.Point(126, 9);
+            this.lblBienvenidoAdmin.Location = new System.Drawing.Point(168, 11);
+            this.lblBienvenidoAdmin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBienvenidoAdmin.Name = "lblBienvenidoAdmin";
-            this.lblBienvenidoAdmin.Size = new System.Drawing.Size(122, 25);
+            this.lblBienvenidoAdmin.Size = new System.Drawing.Size(156, 32);
             this.lblBienvenidoAdmin.TabIndex = 0;
             this.lblBienvenidoAdmin.Text = "Bienvenido, ";
             // 
@@ -68,9 +69,10 @@
             this.btnCerrarSesion.BackColor = System.Drawing.Color.Red;
             this.btnCerrarSesion.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnCerrarSesion.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnCerrarSesion.Location = new System.Drawing.Point(291, 48);
+            this.btnCerrarSesion.Location = new System.Drawing.Point(388, 59);
+            this.btnCerrarSesion.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCerrarSesion.Name = "btnCerrarSesion";
-            this.btnCerrarSesion.Size = new System.Drawing.Size(130, 30);
+            this.btnCerrarSesion.Size = new System.Drawing.Size(173, 37);
             this.btnCerrarSesion.TabIndex = 1;
             this.btnCerrarSesion.Text = "Cerrar Sesion ";
             this.btnCerrarSesion.UseVisualStyleBackColor = false;
@@ -81,9 +83,10 @@
             this.cmbCabina.BackColor = System.Drawing.Color.White;
             this.cmbCabina.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCabina.FormattingEnabled = true;
-            this.cmbCabina.Location = new System.Drawing.Point(255, 16);
+            this.cmbCabina.Location = new System.Drawing.Point(340, 20);
+            this.cmbCabina.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cmbCabina.Name = "cmbCabina";
-            this.cmbCabina.Size = new System.Drawing.Size(166, 21);
+            this.cmbCabina.Size = new System.Drawing.Size(220, 24);
             this.cmbCabina.TabIndex = 2;
             this.cmbCabina.SelectedIndexChanged += new System.EventHandler(this.cmbCabina_SelectedIndexChanged);
             // 
@@ -102,59 +105,70 @@
             this.colInicio,
             this.colFin,
             this.colEstado});
-            this.dgvReservas.Location = new System.Drawing.Point(12, 238);
+            this.dgvReservas.Location = new System.Drawing.Point(16, 293);
+            this.dgvReservas.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgvReservas.Name = "dgvReservas";
+            this.dgvReservas.RowHeadersWidth = 51;
             this.dgvReservas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvReservas.Size = new System.Drawing.Size(831, 150);
+            this.dgvReservas.Size = new System.Drawing.Size(1108, 185);
             this.dgvReservas.TabIndex = 3;
             // 
             // colId
             // 
             this.colId.HeaderText = "ID";
+            this.colId.MinimumWidth = 6;
             this.colId.Name = "colId";
             // 
             // colEspacio
             // 
             this.colEspacio.HeaderText = "Espacio";
+            this.colEspacio.MinimumWidth = 6;
             this.colEspacio.Name = "colEspacio";
             // 
             // colEstudiante
             // 
             this.colEstudiante.HeaderText = "Estudiante";
+            this.colEstudiante.MinimumWidth = 6;
             this.colEstudiante.Name = "colEstudiante";
             // 
             // colTipo
             // 
             this.colTipo.HeaderText = "Tipo de Usuario";
+            this.colTipo.MinimumWidth = 6;
             this.colTipo.Name = "colTipo";
             // 
             // colFecha
             // 
             this.colFecha.HeaderText = "Fecha";
+            this.colFecha.MinimumWidth = 6;
             this.colFecha.Name = "colFecha";
             // 
             // colInicio
             // 
             this.colInicio.HeaderText = "Hora Inicio";
+            this.colInicio.MinimumWidth = 6;
             this.colInicio.Name = "colInicio";
             // 
             // colFin
             // 
             this.colFin.HeaderText = "Hora Fin";
+            this.colFin.MinimumWidth = 6;
             this.colFin.Name = "colFin";
             // 
             // colEstado
             // 
             this.colEstado.HeaderText = "Estado";
+            this.colEstado.MinimumWidth = 6;
             this.colEstado.Name = "colEstado";
             // 
             // btnActualizar
             // 
             this.btnActualizar.BackColor = System.Drawing.Color.Chartreuse;
             this.btnActualizar.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnActualizar.Location = new System.Drawing.Point(54, 48);
+            this.btnActualizar.Location = new System.Drawing.Point(72, 59);
+            this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnActualizar.Name = "btnActualizar";
-            this.btnActualizar.Size = new System.Drawing.Size(130, 30);
+            this.btnActualizar.Size = new System.Drawing.Size(173, 37);
             this.btnActualizar.TabIndex = 4;
             this.btnActualizar.Text = "Actualizar";
             this.btnActualizar.UseVisualStyleBackColor = false;
@@ -164,9 +178,10 @@
             // 
             this.lblTotalReservas.AutoSize = true;
             this.lblTotalReservas.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalReservas.Location = new System.Drawing.Point(27, 200);
+            this.lblTotalReservas.Location = new System.Drawing.Point(13, 247);
+            this.lblTotalReservas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalReservas.Name = "lblTotalReservas";
-            this.lblTotalReservas.Size = new System.Drawing.Size(120, 17);
+            this.lblTotalReservas.Size = new System.Drawing.Size(153, 23);
             this.lblTotalReservas.TabIndex = 5;
             this.lblTotalReservas.Text = "Total de Reservas:";
             // 
@@ -175,8 +190,9 @@
             this.panel1.BackColor = System.Drawing.SystemColors.MenuHighlight;
             this.panel1.Controls.Add(this.label3);
             this.panel1.Location = new System.Drawing.Point(-1, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(864, 74);
+            this.panel1.Size = new System.Drawing.Size(1152, 91);
             this.panel1.TabIndex = 7;
             // 
             // label3
@@ -184,9 +200,10 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(129, 45);
+            this.label3.Location = new System.Drawing.Point(172, 55);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(114, 15);
+            this.label3.Size = new System.Drawing.Size(147, 20);
             this.label3.TabIndex = 0;
             this.label3.Text = "Espacios y Reservas";
             // 
@@ -197,9 +214,10 @@
             this.panel2.Controls.Add(this.btnActualizar);
             this.panel2.Controls.Add(this.cmbCabina);
             this.panel2.Controls.Add(this.btnCerrarSesion);
-            this.panel2.Location = new System.Drawing.Point(174, 82);
+            this.panel2.Location = new System.Drawing.Point(232, 101);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(470, 100);
+            this.panel2.Size = new System.Drawing.Size(627, 123);
             this.panel2.TabIndex = 8;
             // 
             // label2
@@ -207,23 +225,25 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.DarkBlue;
-            this.label2.Location = new System.Drawing.Point(54, 16);
+            this.label2.Location = new System.Drawing.Point(72, 20);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(130, 17);
+            this.label2.Size = new System.Drawing.Size(166, 23);
             this.label2.TabIndex = 5;
             this.label2.Text = "Filtrar Por Espacios:";
             // 
             // FormAdministrador
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Silver;
-            this.ClientSize = new System.Drawing.Size(855, 400);
+            this.ClientSize = new System.Drawing.Size(1140, 492);
             this.Controls.Add(this.lblTotalReservas);
             this.Controls.Add(this.dgvReservas);
             this.Controls.Add(this.lblBienvenidoAdmin);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "FormAdministrador";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormAdministrador";

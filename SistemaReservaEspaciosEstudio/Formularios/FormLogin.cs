@@ -140,6 +140,16 @@ namespace SistemaReservaEspaciosEstudio.Formularios
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Application.Exit();
-        }      
+        }
+
+        private void comboTipoUsuario_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtNomre_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
