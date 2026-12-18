@@ -21,9 +21,6 @@ namespace SistemaReservaEspaciosEstudio.Formularios
             InitializeComponent();
             adminLogueado = usuario;
 
-            // Muestra la un mensaje de bienvenida en el label
-            lblBienvenidoAdmin.Text = "Bienvenido Administrador";
-
             // Cargar combo con cabinas
             CargarCabinas();
             // Mostrar todas las reservas del sistema

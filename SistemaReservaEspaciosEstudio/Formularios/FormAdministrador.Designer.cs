@@ -62,9 +62,9 @@
             this.lblBienvenidoAdmin.Location = new System.Drawing.Point(41, 12);
             this.lblBienvenidoAdmin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBienvenidoAdmin.Name = "lblBienvenidoAdmin";
-            this.lblBienvenidoAdmin.Size = new System.Drawing.Size(156, 32);
+            this.lblBienvenidoAdmin.Size = new System.Drawing.Size(284, 32);
             this.lblBienvenidoAdmin.TabIndex = 0;
-            this.lblBienvenidoAdmin.Text = "Bienvenido, ";
+            this.lblBienvenidoAdmin.Text = "Panel de Administrador";
             // 
             // btnCerrarSesion
             // 
