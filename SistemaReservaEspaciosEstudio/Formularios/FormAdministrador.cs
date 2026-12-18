@@ -13,6 +13,7 @@ namespace SistemaReservaEspaciosEstudio.Formularios
 {
     public partial class FormAdministrador : Form
     {
+        private bool esPlaceholder = true;
         // Guarda al administrador que inició sesión
         private Usuario adminLogueado;
         public FormAdministrador(Usuario usuario)
@@ -67,11 +68,29 @@ namespace SistemaReservaEspaciosEstudio.Formularios
             // Copia las reservas a una lista temporal
             var reservas = Repositorio.Reservas.ToList();
 
-            // Filtrar si se selecciona un espacio específico o todo
+            // 1) Filtro por espacio seleccionado en el ComboBox
             if (cmbCabina.SelectedItem is Espacio cabina &&
                 cmbCabina.SelectedIndex > 0)
             {
-                reservas = reservas.Where(r => r.Espacio.Nombre == cabina.Nombre).ToList();
+                reservas = reservas.Where(r => r.Espacio.Id == cabina.Id).ToList();
+            }
+
+            // 2) Filtro por texto de búsqueda (multicampo)
+            string texto = txtBuscar.Text.Trim().ToLower();
+            // Si el TextBox tiene el placeholder, lo tratamos como vacío (sin filtro)
+            if (texto == "buscar")
+                texto = "";
+
+            if (!string.IsNullOrEmpty(texto))
+            {
+                reservas = reservas.Where(r =>
+                    (r.Id != null && r.Id.ToLower().Contains(texto)) ||
+                    (r.Espacio?.Nombre != null && r.Espacio.Nombre.ToLower().Contains(texto)) ||
+                    (r.Usuario?.Nombre != null && r.Usuario.Nombre.ToLower().Contains(texto)) ||
+                    (r.Usuario != null && r.Usuario.ObtenerTipo().ToLower().Contains(texto)) ||
+                    r.Fecha.ToString("dd/MM/yyyy").Contains(texto) ||
+                    (r.Estado != null && r.Estado.ToLower().Contains(texto))
+                ).ToList();
             }
 
             // Ordena las reservas por fecha y hora
@@ -90,7 +109,7 @@ namespace SistemaReservaEspaciosEstudio.Formularios
                     r.Id,
                     r.Espacio.Nombre,
                     r.Usuario?.Nombre ?? "N/A",
-                    r.Usuario is Estudiante ? "Estudiante" : "N/A",
+                    r.Usuario?.ObtenerTipo() ?? "N/A",   // muestra Docente/Estudiante/Invitado real
                     r.Fecha.ToString("dd/MM/yyyy"),
                     r.HoraInicio.ToString(@"hh\:mm"),
                     r.HoraFin.ToString(@"hh\:mm"),
@@ -126,6 +145,34 @@ namespace SistemaReservaEspaciosEstudio.Formularios
         private void btnActualizar_Click(object sender, EventArgs e)
         {
             MostrarReservas(); // Actualiza el DataGridView
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            // Si el placeholder está activo y el texto ya no es exactamente "Buscar",
+            // significa que el usuario empezó a escribir: limpiamos el placeholder.
+            if (esPlaceholder && txtBuscar.Text != "Buscar")
+            {
+                esPlaceholder = false;
+
+                // Quitamos la palabra "Buscar" de lo que haya escrito
+                string nuevo = txtBuscar.Text.Replace("Buscar", "");
+                txtBuscar.Text = nuevo;
+
+                txtBuscar.ForeColor = Color.Black;
+                txtBuscar.SelectionStart = txtBuscar.Text.Length;
+            }
+        }
+
+        private void txtBuscar_Leave(object sender, EventArgs e)
+        {
+            // Si queda vacío al salir, restaurar el placeholder
+            if (string.IsNullOrWhiteSpace(txtBuscar.Text))
+            {
+                esPlaceholder = true;
+                txtBuscar.Text = "Buscar";
+                txtBuscar.ForeColor = Color.Gray;
+            }
         }
     }
 }
