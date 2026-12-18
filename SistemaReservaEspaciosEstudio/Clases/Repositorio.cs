@@ -17,9 +17,9 @@ namespace SistemaReservaEspaciosEstudio.Clases
         // Lista de todas las reservas realizadas
         public static List<Reserva> Reservas = new List<Reserva>();
         // Hora de apertura del sistema 
-        private static readonly TimeSpan HoraApertura = new TimeSpan(7, 0, 0); //7 am
+        private static readonly TimeSpan HoraApertura = new TimeSpan(7, 0, 0);  // 7 am
         // Hora de cierre del sistema 
-        private static readonly TimeSpan HoraCierre = new TimeSpan(6, 0, 0);   //6 pm
+        private static readonly TimeSpan HoraCierre = new TimeSpan(18, 0, 0);   // 6 pm (18:00)
 
         // Este método carga los espacios predeterminados.
         public static void Inicializar()
@@ -44,6 +44,29 @@ namespace SistemaReservaEspaciosEstudio.Clases
             // Aulas (para 20 personas)
             Espacios.Add(new Espacio("A1", "Aula 1", 20, "Aula", "Edificio Minerva"));
             Espacios.Add(new Espacio("A2", "Aula 2", 20, "Aula", "Edificio Minerva"));
+        }
+
+        // Devuelve true si ya existe una reserva ACTIVA
+        public static bool HayConflicto(Espacio espacio, DateTime fecha, TimeSpan horaInicio, TimeSpan horaFin)
+        {
+            return Reservas.Any(r =>
+                r.Espacio != null &&
+                r.Espacio.Id == espacio.Id &&
+                r.Fecha.Date == fecha.Date &&
+                r.Estado == "Activa" &&
+                horaInicio < r.HoraFin &&
+                horaFin > r.HoraInicio);
+        }
+
+        // Devuelve true si el usuario ya tiene una reserva ACTIVA en ese bloque
+        public static bool UsuarioTieneReservaEnBloque(Usuario usuario, DateTime fecha, TimeSpan horaInicio, TimeSpan horaFin)
+        {
+            return Reservas.Any(r =>
+                r.Usuario == usuario &&
+                r.Fecha.Date == fecha.Date &&
+                r.Estado == "Activa" &&
+                horaInicio < r.HoraFin &&
+                horaFin > r.HoraInicio);
         }
     }
 }

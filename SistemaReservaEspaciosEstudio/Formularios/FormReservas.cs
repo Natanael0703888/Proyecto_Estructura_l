@@ -97,7 +97,8 @@ namespace SistemaReservaEspaciosEstudio.Formularios
             // Validar selección de espacio
             if (comboEspacios.SelectedItem == null)
             {
-                MessageBox.Show("Seleccione un espacio.");
+                MessageBox.Show("Seleccione un espacio.", "Falta espacio",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -108,17 +109,35 @@ namespace SistemaReservaEspaciosEstudio.Formularios
 
             if (espacio == null)
             {
-                MessageBox.Show("Error: el espacio no existe.");
+                MessageBox.Show("Error: el espacio no existe.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // Fecha selecionada
+            // Fecha seleccionada
             DateTime fecha = dateTimePicker1.Value.Date;
+
+            // --- VALIDACIÓN 1: fecha no pasada ---
+            if (fecha < DateTime.Today)
+            {
+                MessageBox.Show("No se puede reservar en una fecha pasada.",
+                    "Fecha inválida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // --- VALIDACIÓN 2: solo lunes a viernes ---
+            if (fecha.DayOfWeek == DayOfWeek.Saturday || fecha.DayOfWeek == DayOfWeek.Sunday)
+            {
+                MessageBox.Show("Solo se puede reservar de lunes a viernes.",
+                    "Fecha inválida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             // Validar selección de horas
             if (comboHoraInicio.SelectedItem == null || comboHoraFin.SelectedItem == null)
             {
-                MessageBox.Show("Seleccione la hora de inicio y de fin.");
+                MessageBox.Show("Seleccione la hora de inicio y de fin.", "Falta horario",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -129,18 +148,49 @@ namespace SistemaReservaEspaciosEstudio.Formularios
             if (!TimeSpan.TryParse(inicioStr, out TimeSpan inicioTs) ||
                 !TimeSpan.TryParse(finStr, out TimeSpan finTs))
             {
-                MessageBox.Show("Formato de hora inválido.");
+                MessageBox.Show("Formato de hora inválido.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // Validar que inicio < fin
+            // --- VALIDACIÓN 3: inicio < fin ---
             if (inicioTs >= finTs)
             {
-                MessageBox.Show("La hora de inicio debe ser menor que la hora fin.");
+                MessageBox.Show("La hora de inicio debe ser menor que la hora fin.",
+                    "Horario inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Confirmacion para crear o no la reserva
+            // --- VALIDACIÓN 4: horario dentro del rango del espacio ---
+            if (inicioTs < espacio.HoraInicio || finTs > espacio.HoraFin)
+            {
+                MessageBox.Show(
+                    $"El horario debe estar entre {espacio.HoraInicio:hh\\:mm} y {espacio.HoraFin:hh\\:mm}.",
+                    "Horario fuera de rango", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // --- VALIDACIÓN 5: conflicto con reserva existente del espacio ---
+            if (Repositorio.HayConflicto(espacio, fecha, inicioTs, finTs))
+            {
+                MessageBox.Show(
+                    "Ya existe una reserva activa para ese espacio en ese horario.\n" +
+                    "Elegí otro horario u otro espacio.",
+                    "Conflicto de reserva", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // --- VALIDACIÓN 6 (opcional): el usuario ya tiene reserva en ese bloque ---
+            if (Repositorio.UsuarioTieneReservaEnBloque(usuarioLogueado, fecha, inicioTs, finTs))
+            {
+                MessageBox.Show(
+                    "Ya tenés una reserva activa en ese mismo horario.\n" +
+                    "No podés reservar dos espacios a la vez.",
+                    "Reserva duplicada", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Confirmación para crear o no la reserva
             DialogResult confirmacion = MessageBox.Show(
                 $"¿Desea confirmar la reserva?\n\nEspacio: {espacio.Nombre}\nFecha: {fecha.ToShortDateString()}\nDe {inicioTs:hh\\:mm} a {finTs:hh\\:mm}",
                 "Confirmar reserva",
@@ -149,17 +199,16 @@ namespace SistemaReservaEspaciosEstudio.Formularios
             );
 
             if (confirmacion == DialogResult.No)
-            {
-                return; // Si da "No", no se guarda nada
-            }
+                return;
 
             // Crear la reserva usando el nuevo constructor
             Reserva nueva = new Reserva(usuarioLogueado, espacio, fecha, inicioTs, finTs);
 
-            // Guardarla en la lista de de la clase repositorio
+            // Guardarla en la lista de la clase repositorio
             Repositorio.Reservas.Add(nueva);
 
-            MessageBox.Show("Reserva creada correctamente.");
+            MessageBox.Show("Reserva creada correctamente.", "Éxito",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Close();
         }
 
